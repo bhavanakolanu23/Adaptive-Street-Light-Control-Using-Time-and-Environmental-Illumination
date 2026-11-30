@@ -18,7 +18,6 @@ An Embedded C-based adaptive street lighting system built on the ARM7 LPC2148 mi
 - [Firmware Modules](#firmware-modules)
 - [Firmware Configuration](#firmware-configuration)
 - [Build and Flash Instructions](#build-and-flash-instructions)
-- [Hardware Prototype & Diagrams](#hardware-prototype--diagrams)
 - [Validation Checklist](#validation-checklist)
 - [Project Structure](#project-structure)
 - [Repository Structure](#repository-structure)
@@ -179,14 +178,6 @@ The ambient brightness threshold is defined in the application header/source:
 6. Enable **Create HEX File** in target output options and rebuild.
 7. Flash the generated `.hex` file onto the LPC2148 board using **Flash Magic** (via UART0 ISP).
 8. Test keypad responsiveness, RTC updates, LDR ADC readings, LCD output, and active-low LED switching.
-
----
-
-## Hardware Prototype & Diagrams
-
-| Custom PCB & Circuit Schematic | Physical Hardware & LCD Output |
-| :---: | :---: |
-| ![Circuit Schematic](hardware/images/schematic.png) | ![Hardware Setup](hardware/images/pcb_board.jpg) |
 
 ---
 
