@@ -206,6 +206,9 @@ The ambient brightness threshold is defined in the application header/source:
 ---
 
 ## Project Structure
+## Project Structure
+
+```text
 Adaptive-Street-Light-Control/
 ├── src/
 │   ├── Startup.s               # LPC2148 startup assembly, PLL, and stack setup
@@ -213,8 +216,8 @@ Adaptive-Street-Light-Control/
 │   ├── ADC.c                   # On-chip ADC initialization and conversion
 │   ├── delay.c                 # Software delay routines
 │   ├── intrpt.c                # External interrupt (EINT0) configuration and ISR
-│   ├── kpm.c                   # 4×4 matrix keypad scanning and decoding
-│   ├── lcd.c                   # 16×2 alphanumeric LCD driver routines
+│   ├── kpm.c                   # 4x4 matrix keypad scanning and decoding
+│   ├── lcd.c                   # 16x2 alphanumeric LCD driver routines
 │   ├── ldr.c                   # LDR ambient light sensing and calculation
 │   ├── rtc.c                   # On-chip RTC initialization and time/date reads
 │   └── settime.c               # Menu-driven RTC time/date and schedule setup
@@ -245,6 +248,7 @@ Adaptive-Street-Light-Control/
 ├── docs/
 │   └── project_report.pdf      # Architecture notes, flowcharts, and test results
 └── README.md                   # Project overview, setup, and usage guide
+```
 
 ## Repository Structure
 
