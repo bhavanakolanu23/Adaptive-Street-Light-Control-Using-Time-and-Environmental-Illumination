@@ -20,6 +20,7 @@ An Embedded C-based adaptive street lighting system built on the ARM7 LPC2148 mi
 - [Build and Flash Instructions](#build-and-flash-instructions)
 - [Hardware Prototype & Diagrams](#hardware-prototype--diagrams)
 - [Validation Checklist](#validation-checklist)
+- [Project Structure](#project-structure)
 - [Repository Structure](#repository-structure)
 - [Future Improvements](#future-improvements)
 
@@ -203,6 +204,47 @@ The ambient brightness threshold is defined in the application header/source:
 - [ ] Verify input handling for invalid keypad entries and rapid key presses.
 
 ---
+
+## Project Structure
+Adaptive-Street-Light-Control/
+├── src/
+│   ├── Startup.s               # LPC2148 startup assembly, PLL, and stack setup
+│   ├── project_main.c          # Main application loop and streetlight control logic
+│   ├── ADC.c                   # On-chip ADC initialization and conversion
+│   ├── delay.c                 # Software delay routines
+│   ├── intrpt.c                # External interrupt (EINT0) configuration and ISR
+│   ├── kpm.c                   # 4×4 matrix keypad scanning and decoding
+│   ├── lcd.c                   # 16×2 alphanumeric LCD driver routines
+│   ├── ldr.c                   # LDR ambient light sensing and calculation
+│   ├── rtc.c                   # On-chip RTC initialization and time/date reads
+│   └── settime.c               # Menu-driven RTC time/date and schedule setup
+├── include/
+│   ├── types.h                 # Custom data type aliases (u8, u16, u32, etc.)
+│   ├── defines.h               # General bit-manipulation macros
+│   ├── project_main.h          # Main application prototypes and thresholds
+│   ├── project_main_defines.h  # Main application pin and threshold definitions
+│   ├── ADC.h                   # ADC driver function prototypes
+│   ├── ADC_defines.h           # ADC register bit masks and clock divider values
+│   ├── delay.h                 # Delay function prototypes
+│   ├── delay_defines.h         # Delay timing constants
+│   ├── intrpt.h                # Interrupt initialization and ISR declarations
+│   ├── intrpt_defines.h        # VIC and EINT0 register definitions
+│   ├── kpm.h                   # Keypad driver function prototypes
+│   ├── kpm_defines.h           # Keypad row/column GPIO pin definitions
+│   ├── lcd.h                   # LCD driver function prototypes
+│   ├── lcd_defines.h           # LCD command codes and data/control pin mappings
+│   ├── ldr.h                   # LDR sensor function prototypes
+│   ├── ldr_defines.h           # LDR ADC channel and threshold macros
+│   ├── rtc.h                   # RTC driver function prototypes
+│   ├── rtc_defines.h           # RTC register and prescaler definitions
+│   ├── settime.h               # Time/schedule configuration prototypes
+│   └── settime_defines.h       # Menu state and input limit definitions
+├── hardware/
+│   ├── README.md               # Hardware documentation and assembly notes
+│   └── images/                 # Schematic diagrams, PCB layout, and board photos
+├── docs/
+│   └── project_report.pdf      # Architecture notes, flowcharts, and test results
+└── README.md                   # Project overview, setup, and usage guide
 
 ## Repository Structure
 
