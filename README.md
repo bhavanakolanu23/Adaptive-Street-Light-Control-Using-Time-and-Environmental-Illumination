@@ -1,141 +1,216 @@
-# Adaptive-Street-Light-Control-Using-Time-and-Environmental-Illumination
-To implement an intelligent streetlight control system that uses RTC-based  scheduling and environmental illumination sensing, with user-configurable  ON/OFF timings through an interrupt-driven menu system, to reduce energy  consumption and improve operational efficiency. 
-Adaptive Street Light Control Using LPC2148
-An Embedded C-based adaptive street lighting system that controls a street light using a configurable RTC schedule and ambient illumination measured through an LDR sensor.
-Overview
-This project uses the ARM7-based LPC2148 microcontroller to automate street light operation. The firmware combines real-time scheduling with ambient light sensing:
-- The RTC maintains the current time and date.
-- A 4×4 matrix keypad lets the user configure the ON and OFF times.
-- An LDR sensor is read through the LPC2148 ADC.
-- A 16×2 LCD displays time, date, and light status.
-- An external interrupt (EINT0) is used to enter the configuration menu.
-The street light is switched ON when the configured time window is active and the measured illumination is below the configured threshold. The LED output in the current firmware is active-low.
-Features
-- Configurable street light ON and OFF times.
-- RTC time and date configuration.
-- LDR-based ambient light measurement using ADC.
-- Automatic control based on schedule and illumination threshold.
-- 16×2 LCD user interface.
-- 4×4 matrix keypad input with numeric entry, backspace, and confirmation.
-- EINT0-triggered menu access.
-- Modular peripheral drivers.
-Hardware
-Component	Purpose
-LPC2148	Main microcontroller
-LDR and voltage-divider circuit	Ambient light sensing
-16×2 LCD	User interface and status display
-4×4 matrix keypad	Time and date configuration
-On-chip RTC	Timekeeping
-LED / LED driver stage	Street light output indication
-Custom PCB	Hardware integration
+# Adaptive Street Light Control Using LPC2148
 
+![Project Banner](hardware/images/banner.png)
 
-Hardware note: Add the final schematic and PCB images to the hardware/ directory. Confirm the exact LDR ADC pin and LCD wiring against the physical board before publishing.
+An Embedded C-based adaptive street lighting system built on the ARM7 LPC2148 microcontroller. It automates streetlight operation by combining a user-configurable RTC schedule with real-time ambient illumination sensing via an LDR, reducing energy waste and improving operational efficiency.
 
-Pin Configuration
-The following assignments are visible in the current firmware definitions:
-Signal	LPC2148 pin	Notes
-Keypad Row 0	P1.16	GPIO
-Keypad Row 1	P1.17	GPIO
-Keypad Row 2	P1.18	GPIO
-Keypad Row 3	P1.19	GPIO
-Keypad Column 0	P1.20	GPIO
-Keypad Column 1	P1.21	GPIO
-Keypad Column 2	P1.22	GPIO
-Keypad Column 3	P1.23	GPIO
-Menu interrupt	P0.1	EINT0
-Street light LED	P0.3	Active-low output
-LDR	Verify actual ADC input	Confirm channel and pin mux from the final ADC driver and PCB
+---
 
+## Table of Contents
 
-LCD data and control pins are defined in lcd_defines.h. Refer to the project schematic for the complete connection details.
-Active-low LED behavior
-- GPIO LOW: LED ON
-- GPIO HIGH: LED OFF
-System Operation
-1. Initialization: Configure GPIO, LCD, keypad, RTC, ADC, and EINT0. Set the LED output to its OFF state.
-2. Configuration: Trigger EINT0 to enter the menu. Use the keypad to set the ON time, OFF time, and RTC date/time.
-3. Time check: Read the RTC and determine whether the current time is within the configured operating window.
-4. Light measurement: Read the LDR through the ADC and calculate the corresponding sensor values.
-5. Decision: Turn the LED ON only when the schedule is active and the measured illumination is below THRESHOLD; otherwise keep it OFF.
-6. Display: Update the LCD with the current time, date, and light status.
-The firmware includes logic for a schedule that crosses midnight (for example, 18:00 to 06:00). Verify this behavior on hardware with the intended time values.
-Clock Configuration
-The current definitions specify:
-Parameter	Value
-External crystal (FOSC)	12 MHz
-CPU clock (CCLK)	60 MHz
-Peripheral clock (PCLK)	15 MHz
-ADC clock (ADC_CLK)	3 MHz
-ADC divider (CLKDIV_VAL)	4
+- [Project Objective](#project-objective)
+- [System Overview](#system-overview)
+- [Key Features](#key-features)
+- [Hardware Components](#hardware-components)
+- [Pin Configuration](#pin-configuration)
+- [System Operation](#system-operation)
+- [Clock Configuration](#clock-configuration)
+- [Firmware Modules](#firmware-modules)
+- [Firmware Configuration](#firmware-configuration)
+- [Build and Flash Instructions](#build-and-flash-instructions)
+- [Hardware Prototype & Diagrams](#hardware-prototype--diagrams)
+- [Validation Checklist](#validation-checklist)
+- [Repository Structure](#repository-structure)
+- [Future Improvements](#future-improvements)
 
+---
 
-The divider is calculated as:
+## Project Objective
+
+To implement an intelligent streetlight control system that uses Real-Time Clock (RTC) scheduling and environmental illumination sensing—paired with user-configurable ON/OFF timings through an interrupt-driven menu system—to lower power consumption and enhance operational reliability.
+
+---
+
+## System Overview
+
+This project uses the ARM7TDMI-S based **NXP LPC2148** microcontroller to manage streetlight switching without manual intervention. The firmware integrates time-based scheduling with optical sensing:
+
+- **Timekeeping:** The on-chip RTC tracks the live time and calendar date.
+- **User Input:** A 4×4 matrix keypad lets operators configure streetlight ON/OFF schedules and update RTC registers.
+- **Ambient Sensing:** An LDR sensor circuit feeds analog light levels into the LPC2148 on-chip ADC.
+- **Status Interface:** A 16×2 character LCD displays current time, date, light intensity, and active system states.
+- **Interrupt Menu:** An external interrupt (`EINT0`) pauses normal operation to launch the configuration menu.
+
+The streetlight switches **ON** only when the current time falls within the active schedule window **and** the measured ambient illumination drops below the configured threshold. The LED output stage in the current firmware uses **active-low** logic.
+
+---
+
+## Key Features
+
+- Configurable streetlight ON and OFF schedules (including overnight windows crossing midnight).
+- Interactive RTC time and date configuration via keypad.
+- LDR-based ambient light measurement using the LPC2148 10-bit ADC.
+- Dual-condition automatic control (RTC schedule + illumination threshold).
+- Real-time status monitoring on a 16×2 alphanumeric LCD.
+- 4×4 matrix keypad support with numeric entry, backspace correction, and confirmation keys.
+- Non-blocking menu access triggered by external hardware interrupt (`EINT0`).
+- Clean, modular Embedded C peripheral drivers.
+
+---
+
+## Hardware Components
+
+| Component | Purpose |
+| :--- | :--- |
+| **LPC2148** | Main 32-bit ARM7 microcontroller |
+| **LDR & Voltage Divider** | Ambient environmental light sensing |
+| **16×2 LCD** | User interface and live status display |
+| **4×4 Matrix Keypad** | Schedule and RTC time/date configuration |
+| **On-Chip RTC** | Real-time clock and calendar tracking |
+| **LED / Driver Stage** | Streetlight output indication (active-low) |
+| **Custom PCB** | Integrated hardware assembly and power routing |
+
+> **Hardware Note:** Place your final schematic and PCB photographs inside the `hardware/images/` directory, and verify the exact LDR ADC channel and LCD pin wiring against your physical board before publishing.
+
+---
+
+## Pin Configuration
+
+The following pin assignments are defined in the current firmware headers:
+
+| Signal | LPC2148 Pin | Notes |
+| :--- | :--- | :--- |
+| **Keypad Row 0** | `P1.16` | GPIO Output |
+| **Keypad Row 1** | `P1.17` | GPIO Output |
+| **Keypad Row 2** | `P1.18` | GPIO Output |
+| **Keypad Row 3** | `P1.19` | GPIO Output |
+| **Keypad Column 0** | `P1.20` | GPIO Input |
+| **Keypad Column 1** | `P1.21` | GPIO Input |
+| **Keypad Column 2** | `P1.22` | GPIO Input |
+| **Keypad Column 3** | `P1.23` | GPIO Input |
+| **Menu Interrupt** | `P0.1` | `EINT0` (External Interrupt 0) |
+| **Streetlight LED** | `P0.3` | Active-low output |
+| **LDR Sensor** | `ADC Pin` | Confirm exact ADC channel & `PINSEL` mux from PCB |
+
+*LCD data and control pins are configured in `lcd_defines.h`. Refer to the hardware schematic for complete connection mappings.*
+
+### Active-Low LED Logic
+- **GPIO `LOW` (`0`):** Streetlight LED **ON**
+- **GPIO `HIGH` (`1`):** Streetlight LED **OFF**
+
+---
+
+## System Operation
+
+1. **Initialization:** Configure GPIO, LCD, 4×4 keypad, on-chip RTC, ADC, and `EINT0`. Initialize the streetlight LED output to its `OFF` (`HIGH`) state.
+2. **Menu Configuration:** Trigger `EINT0` (`P0.1`) to open the setup menu. Use the keypad to enter streetlight ON/OFF times and adjust the RTC date/time.
+3. **Schedule Check:** Read the current RTC time and check whether it lies inside the configured operating window.
+4. **Illumination Sensing:** Sample the LDR voltage through the ADC and compute the ambient light level.
+5. **Control Decision:** Switch the streetlight LED **ON** only if the schedule is active **and** measured illumination is below `THRESHOLD`; otherwise keep it **OFF**.
+6. **Display Refresh:** Continuously update the 16×2 LCD with the live time, date, and streetlight status.
+
+*The scheduler includes wrap-around logic to support operating windows that cross midnight (e.g., `18:00` to `06:00`). Verify boundary transitions on target hardware with your chosen test timings.*
+
+---
+
+## Clock Configuration
+
+The firmware clock parameters are configured as follows:
+
+| Parameter | Value |
+| :--- | :--- |
+| **External Crystal (`FOSC`)** | `12 MHz` |
+| **CPU Clock (`CCLK`)** | `60 MHz` |
+| **Peripheral Clock (`PCLK`)** | `15 MHz` |
+| **ADC Clock (`ADC_CLK`)** | `3 MHz` |
+| **ADC Clock Divider (`CLKDIV_VAL`)** | `4` |
+
+The ADC clock divider is derived using:
+
+```c
 CLKDIV_VAL = (PCLK / ADC_CLK) - 1;
-Confirm that the PLL and VPB divider are configured consistently with these definitions in the startup/system configuration.
-Firmware Modules
-Module	Responsibility
-main.c	Application flow and street light decision logic
-types.h	Project-specific type aliases
-defines.h	GPIO bit manipulation macros
-lcd.c, lcd.h	LCD driver
-lcd_defines.h	LCD commands and pin definitions
-kpm.c, kpm.h	4×4 keypad driver
-kpm_defines.h	Keypad row and column definitions
-ADC.c, ADC.h	ADC initialization and conversion
-ADC_defines.h	ADC clock and register bit definitions
-RTC.c, RTC.h	RTC initialization and time/date operations
-RTC_defines.h	RTC-related definitions
-delay.c, delay.h	Software delay routines
-intrp.c, intrp.h	External interrupt configuration and ISR
+```
 
+*Ensure your startup file (`Startup.s`) configures the PLL multiplier (`M = 5`, `P = 2`) and VPB divider (`VPBDIV = 0x00`) to match these frequencies.*
 
-Rename this table to match the exact filenames in the repository.
-Build and Flash
-This project is intended for an LPC2148 ARM7 development environment.
-1. Install Keil µVision and the LPC2148 device support package.
-2. Open the project file (.uvproj / .uvprojx, if included).
-3. Confirm the target device, oscillator frequency, PLL setup, and peripheral clock divider.
-4. Add all required .c files and include paths.
-5. Build the project and resolve compiler warnings/errors.
-6. Generate the HEX output if required by the programmer.
-7. Flash the firmware to the LPC2148 board.
-8. Verify keypad input, RTC updates, LDR readings, LCD output, and active-low LED operation.
-The repository template does not include a Keil project file or compiled HEX image. Add them only if you intend to distribute them.
+---
 
-Configuration
-The illumination threshold is currently defined in the application code:
+## Firmware Modules
+
+| File(s) | Responsibility |
+| :--- | :--- |
+| `main.c` | Main application loop and streetlight control decision logic |
+| `types.h` | Project-specific data type aliases |
+| `defines.h` | General GPIO bit-manipulation macros |
+| `lcd.c`, `lcd.h` | 16×2 LCD initialization and display routines |
+| `lcd_defines.h` | LCD command codes and pin mappings |
+| `kpm.c`, `kpm.h` | 4×4 matrix keypad scanning and key decoding |
+| `kpm_defines.h` | Keypad row and column pin definitions |
+| `ADC.c`, `ADC.h` | On-chip ADC setup and analog-to-digital conversion |
+| `ADC_defines.h` | ADC clock divider and control register bit masks |
+| `RTC.c`, `RTC.h` | RTC initialization, time/date setting, and register reads |
+| `RTC_defines.h` | RTC register and clock prescaler definitions |
+| `delay.c`, `delay.h` | Calibrated software delay functions |
+| `intrp.c`, `intrp.h` | External interrupt (`EINT0`) configuration and ISR |
+
+---
+
+## Firmware Configuration
+
+The ambient brightness threshold is defined in the application header/source:
+
+```c
 #define THRESHOLD 20
-Calibrate this value using actual ADC/LDR readings on the target hardware. The calculated lux value is an estimate and depends on the LDR characteristics and voltage-divider resistor values.
+```
 
-The ON and OFF times are held in the firmware variables onHH, onMM, offHH, and offMM.
-Validation Checklist
-- [ ] Confirm the LDR ADC channel matches the actual pin configuration.
-- [ ] Confirm LCD data/control wiring against lcd_defines.h.
-- [ ] Verify keypad row/column wiring and key mapping.
-- [ ] Verify RTC time and date setting and reading.
-- [ ] Test a schedule within one day (for example, 18:00–23:00).
-- [ ] Test a schedule crossing midnight (for example, 18:00–06:00).
-- [ ] Test LED active-low ON/OFF behavior.
-- [ ] Calibrate the LDR threshold under bright and dark conditions.
-- [ ] Check behavior at the exact ON and OFF boundary times.
-- [ ] Test invalid keypad entries and repeated key presses.
-Future Improvements
-- PWM-based brightness control.
-- Energy consumption measurement and reporting.
-- Remote monitoring and configuration.
-- Sensor fault detection and diagnostics.
-- RTC alarm-based scheduling to reduce continuous polling.
-- Event and operating-hour logging.
-Repository Structure
+- **Threshold Calibration:** Adjust `THRESHOLD` based on raw ADC readings measured under bright and dark conditions on your assembled PCB, as calculated illumination depends on your specific LDR and voltage-divider resistor values.
+- **Schedule Variables:** Active operating boundaries are stored in `onHH`, `onMM`, `offHH`, and `offMM`.
+
+---
+
+## Build and Flash Instructions
+
+1. Install **Keil µVision** along with the **NXP LPC2148** legacy device support pack.
+2. Open the Keil project file (`.uvproj` / `.uvprojx`) or create a new project targeting `LPC2148`.
+3. Verify the target crystal frequency (`12.0 MHz`), PLL settings, and peripheral clock divider.
+4. Add all `.c` source files from `src/` and configure the include path to point to `include/`.
+5. Compile the project and verify there are zero build errors.
+6. Enable **Create HEX File** in target output options and rebuild.
+7. Flash the generated `.hex` file onto the LPC2148 board using **Flash Magic** (via UART0 ISP).
+8. Test keypad responsiveness, RTC updates, LDR ADC readings, LCD output, and active-low LED switching.
+
+---
+
+## Hardware Prototype & Diagrams
+
+| Custom PCB & Circuit Schematic | Physical Hardware & LCD Output |
+| :---: | :---: |
+| ![Circuit Schematic](hardware/images/schematic.png) | ![Hardware Setup](hardware/images/pcb_board.jpg) |
+
+---
+
+## Validation Checklist
+
+- [ ] Confirm the LDR ADC channel matches the actual pin mux configuration.
+- [ ] Verify LCD data and control line connections against `lcd_defines.h`.
+- [ ] Validate 4×4 keypad row/column wiring and key character mapping.
+- [ ] Verify RTC time and date setting, retention, and live readout.
+- [ ] Test a same-day schedule window (e.g., `18:00`–`23:00`).
+- [ ] Test an overnight schedule crossing midnight (e.g., `18:00`–`06:00`).
+- [ ] Verify active-low LED ON (`LOW`) and OFF (`HIGH`) switching behavior.
+- [ ] Calibrate `THRESHOLD` under ambient daylight and dark conditions.
+- [ ] Test exact boundary transitions at `onHH:onMM` and `offHH:offMM`.
+- [ ] Verify input handling for invalid keypad entries and rapid key presses.
+
+---
+
+## Repository Structure
+
+```text
 Adaptive-Street-Light-Control/
-├── src/                 # Place application and driver .c files here
-├── include/             # Place project .h files here
+├── src/                 # Application and peripheral driver .c files
+├── include/             # Project header and pin definition .h files
 ├── hardware/
-│   ├── README.md        # Hardware documentation checklist
-│   └── images/          # Add schematic and PCB photographs
+│   ├── README.md        # Hardware documentation and assembly notes
+│   └── images/          # Schematic diagrams, PCB layout, and board photos
 ├── docs/
-│   └── TESTING.md       # Hardware validation record
-├── .gitignore
-└── README.md
-The folder structure is a suggested organization. You can retain your existing Keil project layout and update this tree to reflect it.
