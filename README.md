@@ -1,6 +1,6 @@
 # Adaptive Street Light Control Using LPC2148
 
-![Project Banner](banner.png)
+![Project Banner](banner.png.jpeg)
 
 An Embedded C-based adaptive street lighting system built on the ARM7 LPC2148 microcontroller. It automates streetlight operation by combining a user-configurable RTC schedule with real-time ambient illumination sensing via an LDR, reducing energy waste and improving operational efficiency.
 
