@@ -6,7 +6,7 @@
 
 💡 **An Embedded C-based adaptive street lighting system built on the ARM7TDMI-S (NXP LPC2148) microcontroller.**  
 *Automates streetlight operation by combining a user-configurable RTC schedule with real-time ambient illumination sensing via an LDR, reducing energy waste and improving operational efficiency.*
-**`Language: Embedded C`** • **`Architecture: ARM7TDMI-S`** • **`MCU: LPC2148`** • **`IDE: Keil uVision`** • **`Programmer: Flash Magic`**
+**`Language: Embedded C`** • **`Architecture: ARM7TDMI-S`** • **`MCU: LPC2148`** • **`IDE: Keil uVision`** • **`Programmer: Flash Magic`**<br>
 [🎯 Objective](#-project-objective) • [📌 Pinout](#-pin-configuration) • [📊 Architecture](#-block-diagram) • [🚀 Build & Flash](#-build-and-flash-instructions)
 
 </div>
