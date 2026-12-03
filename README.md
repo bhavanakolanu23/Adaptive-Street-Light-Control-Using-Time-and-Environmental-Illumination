@@ -242,6 +242,59 @@ cd Adaptive-Street-Light-Control
 | **System Types & Macros** | `types.h`, `defines.h` | Fixed-width type aliases (`u8`, `u16`, `u32`) and GPIO bit-manipulation macros |
 
 ---
+---
+
+## 🔧 Firmware Configuration
+
+All tunable system thresholds, hardware pin mappings, and schedule boundaries are centralized in the `include/*_defines.h` header files so you can calibrate behavior without modifying core driver logic.
+
+### 1️⃣ Ambient Light Threshold (`ldr_defines.h` / `project_main_defines.h`)
+
+```c
+/* Ambient Brightness Cut-Off Threshold (Scaled Illumination Value) */
+#define THRESHOLD 20
+```
+
+| Parameter | Default Value | Header File | Purpose |
+| :--- | :---: | :--- | :--- |
+| **`THRESHOLD`** | `20` | `ldr_defines.h` | Streetlight turns **ON** only when measured ambient light drops below this value during an active schedule window. |
+| **`CLKDIV_VAL`** | `4` | `ADC_defines.h` | Sets 10-bit ADC sampling clock to `3 MHz` from `15 MHz` `PCLK` (`(15 / 3) - 1`). |
+
+> [!TIP]
+> **Field Calibration Guide:** Measure the raw ADC / scaled light values displayed on the 16×2 LCD under **bright daylight**, **overcast twilight**, and **nighttime** conditions on your assembled PCB. Adjust `THRESHOLD` midway between twilight and dark readings to match your specific LDR resistance and voltage-divider resistor values.
+
+---
+
+### 2️⃣ Runtime Schedule & RTC Variables (`project_main.c` / `settime.c`)
+
+Operating time boundaries are stored in global runtime variables and updated dynamically via the `EINT0` (`P0.1`) keypad setup menu:
+
+| Variable | Type | Range | Description |
+| :--- | :---: | :---: | :--- |
+| **`onHH`** | `u8` / `int` | `00 – 23` | Scheduled Streetlight **ON** Hour (24-hour format) |
+| **`onMM`** | `u8` / `int` | `00 – 59` | Scheduled Streetlight **ON** Minute |
+| **`offHH`** | `u8` / `int` | `00 – 23` | Scheduled Streetlight **OFF** Hour (24-hour format) |
+| **`offMM`** | `u8` / `int` | `00 – 59` | Scheduled Streetlight **OFF** Minute |
+
+#### Supported Schedule Modes
+* **Same-Day Window (`onTime < offTime`):** Active when `currentTime >= onTime && currentTime < offTime` *(e.g., `18:00` → `23:30`)*.
+* **Midnight Wrap-Around Window (`onTime > offTime`):** Active when `currentTime >= onTime || currentTime < offTime` *(e.g., `18:30` → `06:00`)*.
+
+---
+
+### 3️⃣ Pin & Logic Polarity Macros (`project_main_defines.h` / `kpm_defines.h`)
+
+```c
+/* Streetlight Output Pin & Active-Low Logic */
+#define LED_PIN        3          /* P0.3 connected to driver stage */
+#define LED_ON()       (IOCLR0 = (1 << LED_PIN))   /* Drive LOW to turn ON  */
+#define LED_OFF()      (IOSET0 = (1 << LED_PIN))   /* Drive HIGH to turn OFF */
+
+/* 4x4 Matrix Keypad GPIO Port 1 Pin Group */
+#define KPM_ROW_START  16         /* P1.16 – P1.19 (Outputs) */
+#define KPM_COL_START  20         /* P1.20 – P1.23 (Inputs)  */
+```
+
 
 ## ✅ Validation Checklist
 
