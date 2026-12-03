@@ -2,27 +2,27 @@
 
 ![Project Banner](banner.png.jpeg)
 
-An Embedded C-based adaptive street lighting system built on the ARM7 LPC2148 microcontroller. It automates streetlight operation by combining a user-configurable RTC schedule with real-time ambient illumination sensing via an LDR, reducing energy waste and improving operational efficiency.
+💡 An Embedded C-based adaptive street lighting system built on the **ARM7 LPC2148** microcontroller. It automates streetlight operation by combining a user-configurable RTC schedule with real-time ambient illumination sensing via an LDR, reducing energy waste and improving operational efficiency.
 
 ---
 
-## Table of Contents
+## 📑 Table of Contents
 
-- [Project Objective](#project-objective)
-- [System Overview](#system-overview)
-- [Key Features](#key-features)
-- [Hardware Components](#hardware-components)
-- [Pin Configuration](#pin-configuration)
-- [System Operation](#system-operation)
-- [Clock Configuration](#clock-configuration)
-- [Firmware Modules](#firmware-modules)
-- [Firmware Configuration](#firmware-configuration)
-- [Build and Flash Instructions](#build-and-flash-instructions)
-- [Validation Checklist](#validation-checklist)
-- [Project Structure](#project-structure)
-- [Block Diagram](#block-diagram)
-- [Repository Structure](#repository-structure)
-- [Future Improvements](#future-improvements)
+- 🎯 [Project Objective](#project-objective)
+- 🖥️ [System Overview](#system-overview)
+- ✨ [Key Features](#key-features)
+- 🛠️ [Hardware Components](#hardware-components)
+- 📌 [Pin Configuration](#pin-configuration)
+- ⚙️ [System Operation](#system-operation)
+- ⏱️ [Clock Configuration](#clock-configuration)
+- 🧩 [Firmware Modules](#firmware-modules)
+- 🔧 [Firmware Configuration](#firmware-configuration)
+- 🚀 [Build and Flash Instructions](#build-and-flash-instructions)
+- ✅ [Validation Checklist](#validation-checklist)
+- 🏗️ [Project Structure](#project-structure)
+- 📊 [Block Diagram](#block-diagram)
+- 📂 [Repository Structure](#repository-structure)
+- 🔮 [Future Improvements](#future-improvements)
 
 ---
 
