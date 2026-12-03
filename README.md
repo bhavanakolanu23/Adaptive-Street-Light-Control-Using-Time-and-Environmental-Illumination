@@ -28,7 +28,7 @@
 - ⚙️ [System Operation](#%EF%B8%8F-system-operation)
 - ⏱️ [Clock Configuration](#%EF%B8%8F-clock-configuration)
 - 🧩 [Firmware Modules](#-firmware-modules)
-- 🔧 [Firmware Configuration](#%EF%B8%8F-firmware-configuration)
+- 🔧 [Firmware Configuration](#-firmware-configuration)
 - 📊 [Block Diagram](#-block-diagram)
 - 🚀 [Build and Flash Instructions](#-build-and-flash-instructions)
 - ✅ [Validation Checklist](#-validation-checklist)
