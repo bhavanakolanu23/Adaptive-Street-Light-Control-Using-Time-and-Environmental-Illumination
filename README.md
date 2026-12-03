@@ -23,7 +23,7 @@
 - 🎯 [Project Objective](#-project-objective)
 - 🖥️ [System Overview](#-system-overview)
 - ✨ [Key Features](#-key-features)
-- 🛠️ [Hardware Components](#-hardware-components)
+- 🛠️ [Hardware Components](#%EF%B8%8F-hardware-components)
 - 📌 [Pin Configuration](#-pin-configuration)
 - ⚙️ [System Operation](#-system-operation)
 - ⏱️ [Clock Configuration](#-clock-configuration)
@@ -43,7 +43,7 @@ To implement an intelligent, bare-metal streetlight control system that uses **R
 
 ---
 
-##🖥️ System Overview
+## 🖥️ System Overview
 
 This project uses the ARM7TDMI-S based **NXP LPC2148** microcontroller to manage streetlight switching without manual intervention. The firmware integrates time-based scheduling with optical sensing across five subsystems:
 
