@@ -152,6 +152,92 @@ The firmware clock tree and ADC prescaler parameters are configured as follows:
 ```
 
 ---
+## 🏗️ System Architecture
+
+The firmware follows a **layered bare-metal architecture** that isolates hardware register manipulation from application decision logic:
+
+```mermaid
+graph TD
+    subgraph APP ["🧠 Application & Control Layer"]
+        MAIN["<b>project_main.c</b><br/>Dual-Condition Decision Engine<br/>(RTC Window && Lux &lt; Threshold)"]
+        MENU["<b>settime.c</b><br/>Interactive Configuration State Machine<br/>(Edit RTC Date/Time &amp; ON/OFF Schedule)"]
+    end
+
+    subgraph HAL ["⚙️ Hardware Abstraction & Driver Layer"]
+        RTC["<b>rtc.c</b><br/>On-Chip RTC Driver"]
+        LDR["<b>ldr.c / ADC.c</b><br/>10-Bit ADC &amp; Lux Conversion"]
+        KPM["<b>kpm.c</b><br/>4×4 Matrix Keypad Scanner"]
+        LCD["<b>lcd.c</b><br/>16×2 Alphanumeric LCD Driver"]
+        INT["<b>intrpt.c</b><br/>VIC &amp; EINT0 ISR Handler"]
+        DLY["<b>delay.c</b><br/>Calibrated Timing Routines"]
+    end
+
+    subgraph HW ["🔌 NXP LPC2148 Physical Peripherals"]
+        P_RTC[("Internal RTC<br/>Registers")]
+        P_ADC[("ADC0 Channel<br/>(LDR Divider)")]
+        P_KPM[("GPIO Port 1<br/>P1.16 – P1.23")]
+        P_LCD[("GPIO Data/Ctrl<br/>(lcd_defines.h)")]
+        P_INT[("External IRQ<br/>P0.1 (EINT0)")]
+        P_LED[("Streetlight Driver<br/>P0.3 (Active-Low)")]
+    end
+
+    MAIN --> RTC & LDR & LCD
+    MAIN -->|Active-Low Switch| P_LED
+    INT -.->|Triggers Setup Mode| MENU
+    MENU --> KPM & LCD & RTC
+    RTC <--> P_RTC
+    LDR <--> P_ADC
+    KPM <--> P_KPM
+    LCD --> P_LCD
+    P_INT -.-> INT
+```
+
+### Architectural Design Highlights
+* **Interrupt-Driven Menu (`EINT0`):** Normal execution stays deterministic in the main loop until `P0.1` triggers `EINT0`, cleanly pausing automation to launch the keypad configuration state machine (`settime.c`).
+* **Decoupled Driver Definitions:** Hardware register masks and pin mappings live strictly inside `*_defines.h` headers, allowing PCB pin remapping without modifying driver `.c` logic.
+* **Fail-Safe Output State:** On reset (`Startup.s` → `project_main.c`), `P0.3` is immediately driven `HIGH` (`OFF`) before peripheral initialization completes to prevent unintended power-on flashes.
+
+---
+
+## 🚀 Build and Flash Instructions
+
+### 1️⃣ Prerequisites
+* **IDE & Compiler:** [Keil µVision (MDK-ARM)](https://keil.com) with the **ARM7 / NXP LPC2148 Legacy Device Support Pack** installed.
+* **ISP Programmer:** [Flash Magic](https://flashmagictool.com) for serial flashing via UART0.
+* **Hardware Interface:** USB-to-TTL (UART0) converter connected to `TXD0` (`P0.0`) and `RXD0` (`P0.1`), with `P0.14` (`BSL`) pulled `LOW` during reset to enter ISP bootloader mode.
+
+### 2️⃣ Clone & Configure in Keil µVision
+
+```bash
+git clone https://github.com<your-username>/Adaptive-Street-Light-Control.git
+cd Adaptive-Street-Light-Control
+```
+
+1. **Open / Create Project:** Launch **Keil µVision**, open the existing `.uvproj` / `.uvprojx` file (or create a new project targeting **NXP → LPC2148**).
+2. **Add Source Files:** Add `Startup.s` and all `.c` files from `src/` into your project Source Group.
+3. **Configure Include Path:** Go to **Project → Options for Target → C/C++** and add `./include` to **Include Paths**.
+4. **Verify Target & Clock Settings:**
+   * Under **Target**, set **Xtal (MHz)** to `12.0`.
+   * Ensure `Startup.s` configures `M = 5`, `P = 2` (`CCLK = 60 MHz`) and `VPBDIV = 0x00` (`PCLK = 15 MHz`).
+5. **Generate `.hex` Output:** Under **Output**, check ✅ **Create HEX File**, then press **F7 (Build Target)** and confirm `0 Error(s), 0 Warning(s)`.
+
+### 3️⃣ Flash Firmware via Flash Magic (UART0 ISP)
+
+| Flash Magic Setting | Recommended Value |
+| :--- | :--- |
+| **Device** | `LPC2148` |
+| **COM Port** | Check Windows Device Manager (`COMx`) |
+| **Baud Rate** | `38400` or `9600` bps |
+| **Interface** | `None (ISP)` |
+| **Oscillator (MHz)** | `12.000` |
+| **Erase Option** | ✅ `Erase blocks used by Hex File` |
+| **Verify Option** | ✅ `Verify after programming` |
+
+1. Place the LPC2148 board into **ISP Programming Mode** (hold `ISP` / `P0.14` LOW, press & release `RESET`, then release `ISP`).
+2. Browse and select the compiled `.hex` file from your Keil `Objects/` output folder.
+3. Click **Start** to flash and verify the firmware.
+4. Press the hardware **RESET** button (with `ISP` released) to boot into the application.
+
 
 ## 🧩 Firmware Modules
 
