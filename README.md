@@ -25,15 +25,15 @@
 - ✨ [Key Features](#-key-features)
 - 🛠️ [Hardware Components](#%EF%B8%8F-hardware-components)
 - 📌 [Pin Configuration](#-pin-configuration)
-- ⚙️ [System Operation](#-system-operation)
-- ⏱️ [Clock Configuration](#-clock-configuration)
-- 🧩 [Firmware Modules](#-firmware-modules)
-- 🔧 [Firmware Configuration](#-firmware-configuration)
+- ⚙️ [System Operation](#%EF%B8%8F-system-operation)
+- ⏱️ [Clock Configuration](#%EF%B8%8F-clock-configuration)
+- 🧩 [Firmware Modules](#%EF%B8%8F-firmware-modules)
+- 🔧 [Firmware Configuration](#%EF%B8%8F-firmware-configuration)
 - 📊 [Block Diagram](#-block-diagram)
 - 🚀 [Build and Flash Instructions](#-build-and-flash-instructions)
-- ✅ [Validation Checklist](#-validation-checklist)
-- 📂 [Repository Structure](#-repository-structure)
-- 🔮 [Future Improvements](#-future-improvements)
+- ✅ [Validation Checklist](#%EF%B8%8F-validation-checklist)
+- 📂 [Repository Structure](#%EF%B8%8F-repository-structure)
+- 🔮 [Future Improvements](#%EF%B8%8F-future-improvements)
 
 ---
 
