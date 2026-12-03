@@ -21,7 +21,7 @@
 ## 📑 Table of Contents
 
 - 🎯 [Project Objective](#-project-objective)
-- 🖥️ [System Overview](#-system-overview)
+- 🖥️ [System Overview](#--system-overview)
 - ✨ [Key Features](#-key-features)
 - 🛠️ [Hardware Components](#-hardware-components)
 - 📌 [Pin Configuration](#-pin-configuration)
