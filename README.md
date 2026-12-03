@@ -27,7 +27,7 @@
 ## 📑 Table of Contents
 
 - 🎯 [Project Objective](#-project-objective)
-- 🖥️ [System Overview](#system-overview)
+- 🖥️ [System Overview](#-system-overview)
 - ✨ [Key Features](#-key-features)
 - 🛠️ [Hardware Components](#-hardware-components)
 - 📌 [Pin Configuration](#-pin-configuration)
@@ -86,8 +86,6 @@ This project uses the ARM7TDMI-S based **NXP LPC2148** microcontroller to manage
 | **LED / Driver Stage** | Streetlight output indication | Configured with **active-low** drive logic |
 | **Custom PCB** | Integrated hardware assembly & power routing | Schematic & photos stored in `hardware/images/` |
 
-> [!NOTE]
-> Place your final schematic and PCB photographs inside the `hardware/images/` directory, and verify the exact LDR ADC channel and LCD pin wiring against your physical board before publishing.
 
 ---
 
@@ -150,6 +148,9 @@ The firmware clock tree and ADC prescaler parameters are configured as follows:
 /* ADC Clock Prescaler Formula (ADC_defines.h) */
 #define CLKDIV_VAL ((PCLK / ADC_CLK) - 1)  /* Evaluates to 4 for 3 MHz ADC_CLK */
 ```
+## 📊 Block Diagram
+
+![block1 Banner](block1.jpeg)
 
 ---
 ## 🏗️ System Architecture
