@@ -26,7 +26,7 @@
 
 ---
 
-## Project Objective
+## 🎯 Project Objective
 
 To implement an intelligent streetlight control system that uses Real-Time Clock (RTC) scheduling and environmental illumination sensing—paired with user-configurable ON/OFF timings through an interrupt-driven menu system—to lower power consumption and enhance operational reliability.
 
@@ -75,7 +75,7 @@ The streetlight switches **ON** only when the current time falls within the acti
 
 ---
 
-## Pin Configuration
+## 📌 Pin Configuration
 
 The following pin assignments are defined in the current firmware headers:
 
@@ -114,7 +114,7 @@ The following pin assignments are defined in the current firmware headers:
 
 ---
 
-## Clock Configuration
+## ⏱️ Clock Configuration
 
 The firmware clock parameters are configured as follows:
 
@@ -156,7 +156,7 @@ CLKDIV_VAL = (PCLK / ADC_CLK) - 1;
 
 ---
 
-## Firmware Configuration
+## 🔧 Firmware Configuration
 
 The ambient brightness threshold is defined in the application header/source:
 
@@ -168,8 +168,10 @@ The ambient brightness threshold is defined in the application header/source:
 - **Schedule Variables:** Active operating boundaries are stored in `onHH`, `onMM`, `offHH`, and `offMM`.
 
 ---
-## Block Diagram
+## 📊 Block Diagram
+
 ![Block Banner](block.jpeg)
+
 ## Build and Flash Instructions
 
 1. Install **Keil µVision** along with the **NXP LPC2148** legacy device support pack.
@@ -183,7 +185,7 @@ The ambient brightness threshold is defined in the application header/source:
 
 ---
 
-## Validation Checklist
+## ✅ Validation Checklist
 
 - [ ] Confirm the LDR ADC channel matches the actual pin mux configuration.
 - [ ] Verify LCD data and control line connections against `lcd_defines.h`.
