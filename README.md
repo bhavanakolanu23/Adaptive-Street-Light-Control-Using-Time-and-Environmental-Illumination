@@ -27,7 +27,7 @@
 - 📌 [Pin Configuration](#-pin-configuration)
 - ⚙️ [System Operation](#%EF%B8%8F-system-operation)
 - ⏱️ [Clock Configuration](#%EF%B8%8F-clock-configuration)
-- 🧩 [Firmware Modules](#%EF%B8%8F-firmware-modules)
+- 🧩 [Firmware Modules](#-firmware-modules)
 - 🔧 [Firmware Configuration](#%EF%B8%8F-firmware-configuration)
 - 📊 [Block Diagram](#-block-diagram)
 - 🚀 [Build and Flash Instructions](#-build-and-flash-instructions)
@@ -240,3 +240,96 @@ cd Adaptive-Street-Light-Control
 | :--- | :--- | :--- |
 | **Application Core** | `project_main.c`, `project_main.h`, `project_main_defines.h` | Main control loop, schedule evaluation, and streetlight decision logic |
 | **System Types & Macros** | `types.h`, `defines.h` | Fixed-width type aliases (`u8`, `u16`, `u32`) and GPIO bit-manipulation macros |
+
+---
+
+## ✅ Validation Checklist
+
+> [!NOTE]
+> Complete these hardware-in-the-loop (HIL) verification checks on the assembled **NXP LPC2148** target board before deploying or publishing final builds.
+
+### 🔌 Hardware & Peripheral Bring-Up
+- [ ] **ADC Channel & Mux:** Confirm the LDR voltage divider connects to the exact `AD0.x` channel configured in `PINSEL` (`ADC_defines.h`).
+- [ ] **16×2 LCD Interface:** Verify data (`D4–D7` / `D0–D7`) and control (`RS`, `RW`, `EN`) pin mappings against `lcd_defines.h`.
+- [ ] **4×4 Matrix Keypad:** Validate row (`P1.16`–`P1.19`) and column (`P1.20`–`P1.23`) continuity and key-decode matrix accuracy.
+- [ ] **Active-Low Driver Stage:** Confirm streetlight load turns **ON** when `P0.3 = LOW (0)` and **OFF** when `P0.3 = HIGH (1)`.
+
+### ⏱️ Firmware Logic & Edge-Case Testing
+- [ ] **RTC Persistence & Accuracy:** Verify date/time updates via keypad and confirm 1-second tick accuracy (`32.768 kHz` / prescaler setup).
+- [ ] **Same-Day Schedule Window:** Test normal daytime/evening window transitions (e.g., `18:00` → `23:00`).
+- [ ] **Midnight Wrap-Around Window:** Test overnight schedules crossing `00:00` (e.g., `18:00` → `06:00`).
+- [ ] **Exact Boundary Transitions:** Verify clean state switching right at `onHH:onMM` and `offHH:offMM`.
+- [ ] **LDR Threshold Calibration:** Calibrate `THRESHOLD` (`20`) under ambient daylight, twilight, and dark conditions.
+- [ ] **Interrupt & Keypad Robustness:** Verify `EINT0` (`P0.1`) menu entry/exit and test invalid digit entry, backspace correction, and rapid key presses.
+
+---
+
+## 📂 Repository Structure
+
+```text
+Adaptive-Street-Light-Control/
+├── src/                        # Application & bare-metal peripheral drivers (.c / .s)
+├── include/                    # Register masks, pin mappings & prototypes (.h)
+├── hardware/
+│   ├── README.md               # Hardware documentation, BOM & assembly notes
+│   └── images/                 # Schematic diagrams, PCB layout & board photos
+├── docs/
+│   └── project_report.pdf      # Architecture notes, flowcharts & test results
+├── banner.png.jpeg             # Project hero banner
+├── block.jpeg                  # System hardware block diagram
+└── README.md                   # Project overview, setup & usage guide
+```
+
+<details>
+<summary><b>📁 Click to expand complete source & header file tree (<code>src/</code> & <code>include/</code>)</b></summary>
+
+```text
+Adaptive-Street-Light-Control/
+├── src/
+│   ├── Startup.s               # LPC2148 startup assembly, PLL (60 MHz) & stack setup
+│   ├── project_main.c          # Main application loop & dual-condition control logic
+│   ├── ADC.c                   # On-chip 10-bit ADC initialization & conversion
+│   ├── delay.c                 # Calibrated millisecond/microsecond software delays
+│   ├── intrpt.c                # VIC & External Interrupt (EINT0) configuration & ISR
+│   ├── kpm.c                   # 4x4 matrix keypad row/column scanning & decoding
+│   ├── lcd.c                   # 16x2 alphanumeric LCD driver routines
+│   ├── ldr.c                   # LDR ambient light sensing & intensity calculation
+│   ├── rtc.c                   # On-chip RTC initialization & live time/date reads
+│   └── settime.c               # Menu-driven RTC time/date & schedule configuration
+└── include/
+    ├── types.h                 # Fixed-width data type aliases (u8, u16, u32, etc.)
+    ├── defines.h               # General GPIO bit-manipulation macros
+    ├── project_main.h          # Main application function prototypes
+    ├── project_main_defines.h  # Main application pin & threshold definitions
+    ├── ADC.h                   # ADC driver function prototypes
+    ├── ADC_defines.h           # ADC register bit masks & CLKDIV_VAL constants
+    ├── delay.h                 # Delay function prototypes
+    ├── delay_defines.h         # Delay timing constants
+    ├── intrpt.h                # Interrupt initialization & ISR declarations
+    ├── intrpt_defines.h        # VIC & EINT0 register definitions
+    ├── kpm.h                   # Keypad driver function prototypes
+    ├── kpm_defines.h           # Keypad row/column GPIO pin definitions (P1.16-P1.23)
+    ├── lcd.h                   # LCD driver function prototypes
+    ├── lcd_defines.h           # LCD command codes & data/control pin mappings
+    ├── ldr.h                   # LDR sensor function prototypes
+    ├── ldr_defines.h           # LDR ADC channel & THRESHOLD macros
+    ├── rtc.h                   # RTC driver function prototypes
+    ├── rtc_defines.h           # RTC register & prescaler definitions
+    ├── settime.h               # Time/schedule configuration prototypes
+    └── settime_defines.h       # Menu state & input boundary definitions
+```
+
+</details>
+
+---
+
+## 🔮 Future Improvements
+
+| Enhancement | Technical Approach | Expected Benefit |
+| :--- | :--- | :--- |
+| **🌗 ADC Hysteresis Band** | Implement dual upper/lower thresholds (`THRESHOLD ± 5` ADC counts) in `ldr.c` | Eliminates rapid relay/LED chattering during gradual dusk and dawn transitions |
+| **💾 Non-Volatile Memory** | Persist `onHH:onMM` and `offHH:offMM` schedules in on-chip Flash (IAP) or external I2C EEPROM (`AT24C32`) | Retains user-configured schedules across complete power outages |
+| **🔆 Adaptive PWM Dimming** | Replace binary GPIO switching (`P0.3`) with LPC2148 hardware PWM (`PWM1`–`PWM6`) | Dims streetlights to 30%–50% during low-traffic late-night hours for extra energy savings |
+| **⚡ Current & Fault Sensing** | Add an ACS712 current sensor on an auxiliary ADC channel to detect open/shorted lamps | Enables automated hardware fault detection and maintenance alerts |
+| **📡 IoT Remote Telemetry** | Interface an ESP8266/ESP32 or GSM module over `UART0`/`UART1` | Allows remote schedule updates, energy logging, and centralized dashboard monitoring |
+
