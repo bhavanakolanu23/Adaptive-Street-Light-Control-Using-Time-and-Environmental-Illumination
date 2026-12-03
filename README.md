@@ -150,7 +150,7 @@ The firmware clock tree and ADC prescaler parameters are configured as follows:
 ```
 ## 📊 Block Diagram
 
-![block1 Banner](block1.jpeg)
+![block1 Banner](block1.jpg)
 
 ---
 ## 🏗️ System Architecture
