@@ -20,6 +20,7 @@ An Embedded C-based adaptive street lighting system built on the ARM7 LPC2148 mi
 - [Build and Flash Instructions](#build-and-flash-instructions)
 - [Validation Checklist](#validation-checklist)
 - [Project Structure](#project-structure)
+- [Block Diagram](#block-diagram)
 - [Repository Structure](#repository-structure)
 - [Future Improvements](#future-improvements)
 
@@ -167,7 +168,8 @@ The ambient brightness threshold is defined in the application header/source:
 - **Schedule Variables:** Active operating boundaries are stored in `onHH`, `onMM`, `offHH`, and `offMM`.
 
 ---
-
+## Block Diagram
+![Block Banner](block.jpeg)
 ## Build and Flash Instructions
 
 1. Install **Keil µVision** along with the **NXP LPC2148** legacy device support pack.
