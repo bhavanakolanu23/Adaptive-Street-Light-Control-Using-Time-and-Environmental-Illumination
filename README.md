@@ -31,9 +31,9 @@
 - 🔧 [Firmware Configuration](#%EF%B8%8F-firmware-configuration)
 - 📊 [Block Diagram](#-block-diagram)
 - 🚀 [Build and Flash Instructions](#-build-and-flash-instructions)
-- ✅ [Validation Checklist](#%EF%B8%8F-validation-checklist)
-- 📂 [Repository Structure](#%EF%B8%8F-repository-structure)
-- 🔮 [Future Improvements](#%EF%B8%8F-future-improvements)
+- ✅ [Validation Checklist](#-validation-checklist)
+- 📂 [Repository Structure](#-repository-structure)
+- 🔮 [Future Improvements](#-future-improvements)
 
 ---
 
