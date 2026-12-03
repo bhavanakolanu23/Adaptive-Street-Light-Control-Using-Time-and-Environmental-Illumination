@@ -9,10 +9,9 @@
 
 [![Language](https://shields.io)](https://wikipedia.org)
 [![Architecture](https://shields.io)](https://nxp.com)
-[![MCU](https://shields.io)](https://nxp.comdocs/en/data-sheet/LPC2141_42_44_46_48.pdf)
+[![MCU](https://shields.io)](https://nxp.com/docs/en/data-sheet/LPC2141_42_44_46_48.pdf)
 [![IDE](https://shields.io)](https://keil.com)
 [![Programmer](https://shields.io)](https://flashmagictool.com)
-
 [🎯 Objective](#-project-objective) • [📌 Pinout](#-pin-configuration) • [📊 Architecture](#-block-diagram) • [🚀 Build & Flash](#-build-and-flash-instructions)
 
 </div>
