@@ -2,7 +2,7 @@
 
 # 🚦 Adaptive Street Light Control Using LPC2148
 
-![Project Banner](banner.png.jpeg)
+![Project Banner](IMG_9694.jpeg)
 
 💡 **An Embedded C-based adaptive street lighting system built on the ARM7TDMI-S (NXP LPC2148) microcontroller.**  
 *Automates streetlight operation by combining a user-configurable RTC schedule with real-time ambient illumination sensing via an LDR, reducing energy waste and improving operational efficiency.*<br>
