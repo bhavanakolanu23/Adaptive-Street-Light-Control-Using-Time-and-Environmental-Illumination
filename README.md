@@ -78,8 +78,6 @@ This project uses the ARM7TDMI-S based **NXP LPC2148** microcontroller to manage
 | **4×4 Matrix Keypad** | Schedule and RTC time/date configuration | Row-scanned input interface (`P1.16`–`P1.23`) |
 | **On-Chip RTC** | Real-time clock and calendar tracking | Tracks hours, minutes, seconds, and date |
 | **LED / Driver Stage** | Streetlight output indication | Configured with **active-low** drive logic |
-| **Custom PCB** | Integrated hardware assembly & power routing | Schematic & photos stored in `hardware/images/` |
-
 
 ---
 
