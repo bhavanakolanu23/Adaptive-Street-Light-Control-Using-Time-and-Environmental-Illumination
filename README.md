@@ -97,7 +97,7 @@ The following pin assignments are defined in the current firmware headers (`kpm_
 | **Keypad Column 3** | `P1.23` | `GPIO` | Input | Matrix column sense line 3 |
 | **Menu Interrupt** | `P0.1` | `EINT0` | Input | External Interrupt 0 (`VIC` vectored) |
 | **Streetlight LED** | `P0.3` | `GPIO` | Output | **Active-low** output stage |
-| **LDR Sensor** | `ADC Pin` | `AD0.x` | Analog In | Confirm exact ADC channel & `PINSEL` mux from PCB |
+| **LDR Sensor** | `P0.27` | `AD0.x` | Analog In | Confirm exact ADC channel & `PINSEL` mux from PCB |
 
 *LCD data and control pins are configured in `lcd_defines.h`. Refer to the hardware schematic for complete connection mappings.*
 
